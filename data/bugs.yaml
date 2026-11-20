@@ -9,7 +9,8 @@
 #            liveness | spec | race
 #
 # `found_with` is how the bug was discovered. Optional. /projects/smite/ renders
-# the entries whose value is `smite`.
+# the entries whose value is `smite`. A bug found by LLM analysis of campaign
+# artifacts is `smite` if smite triggered it, and secondary otherwise.
 #
 # `credit` is a list of keys from data/authors.yaml naming whoever investigated
 # and reported that bug. An unknown key renders as a plain name, so someone with

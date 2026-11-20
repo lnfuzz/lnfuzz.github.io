@@ -25,6 +25,10 @@ non-compliance. smite can also detect the usual target crashes, assertion
 failures, memory safety errors, and undefined behaviour that traditional fuzzers
 are expected to turn up.
 
+After fuzzing campaigns we also have an LLM analyze campaign artifacts (e.g., coverage reports, logs, databases), looking for evidence of incorrect behavior.
+This analysis turns up bugs that smite triggered but the oracles missed.
+It also sometimes finds new bugs that smite didn't trigger, in which case the bug is considered a secondary finding and recorded in the [combined bug list](/bugs/) but not on this page.
+
 ## Findings
 
 Bugs smite has found. Security findings also get a full write-up under [advisories](/advisories/).
