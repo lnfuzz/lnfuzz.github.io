@@ -6,7 +6,7 @@
 #   target:  lnd | cln | ldk | eclair | spec
 #   status:  fixed | reported | wontfix
 #   impact:  theft | grief | dos | crash | debug-assert | ub | uninit |
-#            liveness | spec | race
+#            liveness | spec | race | leak | resource | logging
 #
 # `found_with` is how the bug was discovered. Optional. /projects/smite/ renders
 # the entries whose value is `smite`. A bug found by LLM analysis of campaign
@@ -462,3 +462,123 @@
   credit: [erick]
   reported: 2026-11-18
   fix: https://github.com/lightning/bolts/pull/1373
+
+- id: lnd-announcement-unsorted-node-ids
+  title: "Failure to reject `channel_announcement` with unsorted node IDs"
+  found_with: smite
+  target: lnd
+  status: fixed
+  impact: spec
+  credit: [matt]
+  reported: 2026-11-20
+  fixed: 2026-11-27
+  upstream: https://github.com/lightningnetwork/lnd/issues/11598
+  fix: https://github.com/lightningnetwork/lnd/pull/11632
+
+- id: lnd-htlc-limits-invalid-channel-update
+  title: "Remote HTLC limits invalidate `channel_update` and leave channel stuck in `channelReadySent`"
+  found_with: smite
+  target: lnd
+  status: fixed
+  impact: liveness
+  credit: [matt]
+  reported: 2026-11-23
+  fixed: 2026-11-27
+  upstream: https://github.com/lightningnetwork/lnd/issues/11608
+  fix: https://github.com/lightningnetwork/lnd/pull/11632
+
+- id: lnd-funding-failure-incomplete-cleanup
+  title: "Incomplete cleanup of failed and timed-out channels"
+  found_with: smite
+  target: lnd
+  status: reported
+  impact: leak
+  credit: [matt]
+  reported: 2026-11-24
+  upstream: https://github.com/lightningnetwork/lnd/issues/11616
+
+- id: lnd-banned-unicode-characters
+  title: "Failure to reject banned Unicode characters in `utf8` fields"
+  found_with: smite
+  target: lnd
+  status: fixed
+  impact: spec
+  credit: [matt]
+  reported: 2026-11-24
+  fixed: 2026-11-27
+  upstream: https://github.com/lightningnetwork/lnd/issues/11618
+  fix: https://github.com/lightningnetwork/lnd/pull/11632
+
+- id: lnd-premature-announcement-signatures-lost
+  title: "Own `announcement_signatures` lost when `gossip.announcement-conf > 6`"
+  found_with: campaign-analysis
+  target: lnd
+  status: fixed
+  impact: grief
+  credit: [matt]
+  reported: 2026-11-24
+  fixed: 2026-11-27
+  upstream: https://github.com/lightningnetwork/lnd/issues/11626
+  fix: https://github.com/lightningnetwork/lnd/pull/11632
+
+- id: lnd-premature-message-cache-memory
+  title: "Premature gossip cache bounded by message count, not memory"
+  found_with: campaign-analysis
+  target: lnd
+  status: fixed
+  impact: resource
+  credit: [matt]
+  reported: 2026-11-24
+  fixed: 2026-11-27
+  upstream: https://github.com/lightningnetwork/lnd/issues/11628
+  fix: https://github.com/lightningnetwork/lnd/pull/11632
+
+- id: lnd-high-s-signatures
+  title: "Failure to reject high-S signatures"
+  found_with: campaign-analysis
+  target: lnd
+  status: reported
+  impact: spec
+  credit: [matt]
+  reported: 2026-12-01
+  upstream: https://github.com/lightningnetwork/lnd/issues/11669
+
+- id: lnd-rbf-close-missing-policy
+  title: "RBF cooperative close fails for channels without own policy in the graph"
+  found_with: campaign-analysis
+  target: lnd
+  status: reported
+  impact: liveness
+  credit: [matt]
+  reported: 2026-12-01
+  upstream: https://github.com/lightningnetwork/lnd/issues/11672
+
+- id: lnd-empty-shutdown-script
+  title: "Legacy cooperative close accepts empty `shutdown` script"
+  found_with: campaign-analysis
+  target: lnd
+  status: reported
+  impact: liveness
+  credit: [matt]
+  reported: 2026-12-01
+  upstream: https://github.com/lightningnetwork/lnd/issues/11674
+
+- id: lnd-pending-chans-limit-exceeded
+  title: "Global pending-channel limit can be exceeded by 3x"
+  found_with: campaign-analysis
+  target: lnd
+  status: reported
+  impact: resource
+  credit: [matt]
+  reported: 2026-12-01
+  upstream: https://github.com/lightningnetwork/lnd/issues/11675
+
+- id: lnd-funding-failure-logs
+  title: "Funding failure logs print `<nil>` error and zero channel ID"
+  found_with: smite
+  target: lnd
+  status: reported
+  impact: logging
+  credit: [matt]
+  reported: 2026-12-01
+  upstream: https://github.com/lightningnetwork/lnd/issues/11676
