@@ -172,11 +172,13 @@
   title: "Failure to reject `dust_limit_satoshis` below 354 sat"
   found_with: smite
   target: cln
-  status: reported
+  status: fixed
   impact: spec
   credit: [matt]
   reported: 2026-08-11
+  fixed: 2026-11-05
   upstream: https://github.com/ElementsProject/lightning/issues/9403
+  fix: https://github.com/ElementsProject/lightning/pull/9693
 
 - id: eclair-funding-satoshis-above-max-money
   title: "Failure to reject `funding_satoshis > MAX_MONEY`"
@@ -397,11 +399,13 @@
   title: "Failure to reject `tx_init_rbf` after the peer sent `splice_locked`"
   found_with: smite
   target: cln
-  status: reported
+  status: fixed
   impact: spec
   credit: [erick]
   reported: 2026-09-24
+  fixed: 2026-11-16
   upstream: https://github.com/ElementsProject/lightning/issues/9570
+  fix: https://github.com/ElementsProject/lightning/pull/9571
 
 - id: lnd-channel-open-race-latent-nil-deref
   title: "Channel-open race with latent nil dereference"
@@ -417,11 +421,13 @@
   title: "channeld aborts on large `update_add_htlc` amount"
   found_with: smite
   target: cln
-  status: reported
+  status: fixed
   impact: crash
   credit: [niklas, matt]
   reported: 2026-09-25
+  fixed: 2026-11-08
   upstream: https://github.com/ElementsProject/lightning/issues/9576
+  fix: https://github.com/ElementsProject/lightning/pull/9610
 
 - id: eclair-splice-init-overdraw
   title: "Failure to reject `splice_init` that overdraws the sender's balance"
