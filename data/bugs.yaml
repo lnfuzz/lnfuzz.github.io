@@ -588,3 +588,15 @@
   credit: [matt]
   reported: 2026-12-01
   upstream: https://github.com/lightningnetwork/lnd/issues/11676
+
+- id: cln-unknown-chain-short-channel-ids-query
+  title: "`query_short_channel_ids` for an unknown chain is also answered as a normal query"
+  found_with: audit
+  target: cln
+  status: fixed
+  impact: spec
+  credit: [Devansh Vashisht]
+  reported: 2026-12-05
+  fixed: 2026-12-10
+  upstream: https://github.com/ElementsProject/lightning/issues/9803
+  fix: https://github.com/ElementsProject/lightning/pull/9805
