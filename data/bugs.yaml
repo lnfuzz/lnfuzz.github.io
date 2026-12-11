@@ -516,7 +516,7 @@
   fix: https://github.com/lightningnetwork/lnd/pull/11632
 
 - id: lnd-premature-announcement-signatures-lost
-  title: "Own `announcement_signatures` lost when `gossip.announcement-conf > 6`"
+  title: "`gossip.announcement-conf` above 6 risks losing own `announcement_signatures`"
   found_with: campaign-analysis
   target: lnd
   status: fixed
