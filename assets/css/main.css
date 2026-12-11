@@ -729,7 +729,7 @@ strong {
 
 .data-table th,
 .data-table td {
-  padding: 0.55rem 0.75rem;
+  padding: 0.55rem 0.5rem;
   vertical-align: top;
 }
 
@@ -768,12 +768,32 @@ strong {
   color: var(--text-muted);
 }
 
+/*
+ * Credit and Links can wrap, so they never force horizontal scroll. The set
+ * widths stop the table from squeezing them so far that most names wrap.
+ */
+.bug-credit {
+  width: 10em;
+}
+
 .bug-links {
   font-size: 0.95em;
   white-space: nowrap;
 }
 
+/* Bug list only: advisory tables keep links on one line. */
+.bug-group .bug-links {
+  white-space: normal;
+  width: 5.5em;
+}
+
+/* Lets the line break between links. */
+.bug-group .bug-links a {
+  display: inline-block;
+}
+
 .bug-links a {
+  white-space: nowrap;
   text-decoration: none;
 }
 
@@ -786,12 +806,8 @@ strong {
   opacity: 0.5;
 }
 
-/*
- * The cell wraps between names; each name stays whole. Applying nowrap to the
- * cell instead would push the table into horizontal scroll as soon as a bug
- * had two people on it.
- */
-.author-name {
+/* Bylines only: in the Credit column a long name must be able to wrap. */
+.byline .author-name {
   white-space: nowrap;
 }
 
