@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 408" width="720" height="432" role="img" aria-labelledby="t d" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif" font-size="15" fill="#e4e6f0">
+  <title id="t">smite architecture</title>
+  <desc id="d">On the host, AFL++ and smite's IR mutator produce programs. Each program runs in a Nyx VM, where the smite scenario talks to the target node over the peer protocol and drives bitcoind. Coverage and crashes flow back to AFL++.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#9b85ff"/>
+    </marker>
+  </defs>
+  <rect width="680" height="408" fill="#0e0f16"/>
+
+  <g fill="none" stroke="#343954" stroke-width="1.5" stroke-dasharray="5 4">
+    <rect x="12" y="44" width="194" height="350" rx="8"/>
+    <rect x="326" y="44" width="342" height="350" rx="8"/>
+  </g>
+  <g fill="#9aa0b8">
+    <text x="14" y="32">Host</text>
+    <text x="328" y="32">Nyx VM, restored for every program</text>
+  </g>
+
+  <g fill="#161824" stroke="#7a5cff" stroke-width="1.5">
+    <rect x="28" y="64" width="162" height="104" rx="6"/>
+    <rect x="28" y="260" width="162" height="94" rx="6"/>
+    <rect x="342" y="64" width="310" height="84" rx="6"/>
+    <rect x="342" y="220" width="214" height="72" rx="6"/>
+    <rect x="342" y="338" width="310" height="40" rx="6"/>
+  </g>
+
+  <g font-weight="650" font-size="16">
+    <text x="44" y="92">AFL++</text>
+    <text x="44" y="288">IR mutator</text>
+    <text x="358" y="94">smite scenario</text>
+    <text x="358" y="250">Target node</text>
+    <text x="358" y="364">bitcoind (regtest)</text>
+  </g>
+  <g fill="#9aa0b8">
+    <text x="44" y="118">corpus,</text>
+    <text x="44" y="138">scheduling</text>
+    <text x="44" y="314">generators,</text>
+    <text x="44" y="334">mutators</text>
+    <text x="358" y="122">IR executor, channel state, oracles</text>
+    <text x="358" y="274">LND, CLN, LDK or Eclair</text>
+  </g>
+
+  <g fill="none" stroke="#9b85ff" stroke-width="1.75" marker-end="url(#a)">
+    <path d="M109 168V258" marker-start="url(#a)"/>
+    <path d="M190 92H340"/>
+    <path d="M342 256H266V142H192"/>
+    <path d="M430 148V218" marker-start="url(#a)"/>
+    <path d="M430 338V294" marker-start="url(#a)"/>
+    <path d="M610 148V336"/>
+  </g>
+
+  <g fill="#9aa0b8" font-size="14">
+    <text x="118" y="218">programs</text>
+    <text x="266" y="82" text-anchor="middle">program</text>
+    <text x="266" y="278" text-anchor="middle">coverage,</text>
+    <text x="266" y="296" text-anchor="middle">crashes</text>
+    <text x="440" y="188">BOLT messages</text>
+    <text x="440" y="320">blocks, txs</text>
+    <rect x="572" y="222" width="76" height="46" fill="#0e0f16"/>
+    <text x="610" y="240" text-anchor="middle">mine,</text>
+    <text x="610" y="258" text-anchor="middle">broadcast</text>
+  </g>
+</svg>
