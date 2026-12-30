@@ -30,7 +30,7 @@ I had been mentoring [Erick Cestari](https://github.com/erickcestari) and [Nisha
 Around the same time, [Niklas G&ouml;gge](https://github.com/dergoegge) told me that [fuzzamoto](https://github.com/oss-garage/fuzzamoto), his snapshot fuzzer for Bitcoin full nodes, was finding real bugs in Bitcoin Core and other node software.
 Niklas wrote a prototype that adapted fuzzamoto to fuzz LND, and I started building the rest of smite on top of it.
 Erick and Nishant joined the project in early 2026.
-Since then, [ek](https://github.com/ekzyis), [Devansh Vashisht](https://github.com/devvaansh), [Chand Pratap](https://github.com/Chand-ra), and [Ashish Kumar Dash](https://github.com/Ashish-Kumar-Dash) have also made significant contributions.
+Since then, [ek](https://github.com/ekzyis), [Devansh Vashisht](https://github.com/devvaansh), [Chandra Pratap](https://github.com/Chand-ra), and [Ashish Kumar Dash](https://github.com/Ashish-Kumar-Dash) have also made significant contributions.
 
 ## Architecture
 
@@ -48,7 +48,7 @@ The scenario also checks that the target is still running and reports a crash if
 
 Here is what this looks like for smite's `ir` scenario, which is described [below](#ir-programs):
 
-![Diagram of smite's architecture. On the host, AFL++ and the IR mutator produce programs. Inside a Nyx VM, the smite scenario runs each program against the target node and bitcoind. Coverage and crashes flow back to AFL++.](/images/how-smite-works.svg)
+![Diagram of smite's architecture. On the host, AFL++ and the IR mutator produce programs. Inside a Nyx VM, the smite scenario runs each program against the target node and bitcoind. Coverage and crashes flow back to AFL++.](/images/how-smite-works.png)
 
 ## Target-specific hacks
 
@@ -131,7 +131,7 @@ So a program can never have more `RecvAcceptChannel` instructions than `SendOpen
 `SendFundingCreated` and `RecvFundingSigned` work the same way.
 
 In programming language theory, types with this at-most-once property are called [affine types](https://en.wikipedia.org/wiki/Substructural_type_system).
-Chand [added them](https://github.com/lnfuzz/smite/pull/97) to smite.
+Chandra [added them](https://github.com/lnfuzz/smite/pull/97) to smite.
 
 ## Oracles
 
@@ -305,9 +305,10 @@ Besides finishing commitment fuzzing, these are the main things we'd like smite 
 - Fuzz [dual funding](https://github.com/lnfuzz/smite/pull/239) and [taproot channels](https://github.com/lnfuzz/smite/pull/210).
 - Trigger [chain reorgs](https://github.com/lnfuzz/smite/pull/219) during a test case.
 - [Restart the target](https://github.com/lnfuzz/smite/issues/358) when replaying inputs after a campaign, since some bugs only show up after a restart.
+- Support the deterministic [Bedrock](https://github.com/lnfuzz/smite/pull/366) hypervisor as an alternative to Nyx.
 
 Most of these are already in progress.
-Devansh is working on having the target open channels, Nishant on reconnecting and reorgs, ek on cooperative closes, and Erick on dual funding and taproot channels.
+Devansh is working on having the target open channels, Nishant on reconnecting and reorgs, ek on cooperative closes, and Erick on dual funding, taproot channels, and Bedrock support.
 There are more ideas in our [issue tracker](https://github.com/lnfuzz/smite/issues).
 
 We're also cleaning up our LLM analysis tools and merging them into the smite repo so that we can use them on the other three implementations.
