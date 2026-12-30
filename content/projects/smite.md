@@ -29,6 +29,8 @@ After fuzzing campaigns we also have an LLM analyze campaign artifacts (e.g., co
 This analysis turns up bugs that smite triggered but the oracles missed.
 It also sometimes finds new bugs that smite didn't trigger, in which case the bug is considered a secondary finding and recorded in the [combined bug list](/bugs/) but not on this page.
 
+For a more detailed explanation, see [How smite works](/posts/how-smite-works/).
+
 ## Findings
 
 Bugs smite has found. Security findings also get a full write-up under [advisories](/advisories/).
